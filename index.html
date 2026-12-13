@@ -1,0 +1,152 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AquaPulse, SMAN 81 Jakarta</title>
+<meta name="claude:search" content="Model 3D prototipe pendeteksi banjir: ESP32-CAM, sensor ultrasonik, sensor di atas miniatur pemukiman, panel surya 20 W, solar charge controller dan 4 baterai 18650. Bisa diputar dan disimulasikan tinggi airnya.">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;color-scheme:dark;--blue:#2f8cff;--line:#1d3557;--st:#2f8cff;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:#04070d;color:#e8f1ff;font:14px/1.5 Montserrat,system-ui,sans-serif}
+header{padding:16px 18px 10px}h1{margin:0;font-size:20px;font-weight:800}header span{color:#7f9cc4}
+main{display:flex;flex-wrap:wrap;gap:14px;padding:0 14px 14px}
+#view{flex:3 1 460px;position:relative;height:74vh;min-height:380px;touch-action:none;cursor:grab;overflow:hidden;border:1px solid var(--line);border-radius:14px;background:radial-gradient(circle at 50% 30%,#1b3f6e,#060b16 75%)}
+aside{flex:1 1 280px;display:flex;flex-direction:column;gap:12px}
+section{background:#0a1220;border:1px solid var(--line);border-radius:14px;padding:14px}
+#card{border:2px solid var(--st)}#st{font-size:30px;font-weight:800;color:var(--st)}
+#num{font-size:46px;font-weight:800;font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;accent-color:var(--st);height:30px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+button{flex:1;font:600 13px Montserrat,system-ui,sans-serif;color:#e8f1ff;background:#10213c;border:1px solid var(--line);border-radius:8px;padding:10px;cursor:pointer}
+button:hover{border-color:var(--blue)}button:focus-visible{outline:2px solid var(--blue)}
+.tag{position:absolute;transform:translate(-50%,-50%);background:#04070dd9;border:1px solid var(--blue);font-size:11px;padding:1px 7px;border-radius:5px;white-space:nowrap;pointer-events:none}
+details{color:#9db4d6;font-size:12px}
+#card.kiamat{animation:kiamat .4s infinite}@keyframes kiamat{25%{transform:translateX(-4px);box-shadow:0 0 24px var(--st)}75%{transform:translateX(4px)}}
+@media(prefers-reduced-motion:reduce){#card.kiamat{animation:none}}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.sw{display:flex;align-items:center;gap:10px;margin-top:12px;font-weight:600}.sw input{margin-left:auto}header input{margin:0}
+input[type=checkbox]{appearance:none;-webkit-appearance:none;width:50px;height:30px;border-radius:30px;background:#56607a;position:relative;cursor:pointer;transition:background .2s;flex:none}
+input[type=checkbox]::after{content:'';position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 4px #0006;transition:transform .2s}
+input[type=checkbox]:checked{background:#34c759}input[type=checkbox]:checked::after{transform:translateX(20px)}input:focus-visible{outline:2px solid var(--blue)}
+svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle}
+.row:has([data-v]){display:grid;grid-template-columns:1fr 1fr}
+button[data-v]{border:0;padding:13px;font-weight:800;color:#fff;opacity:.6}button[data-v="1"]{background:#168a4a}button[data-v="2.3"]{background:#ffc233;color:#231a00}button[data-v="4"]{background:#d92d2d}button[data-v="6"]{background:#d414b0}
+body[data-s="0"] [data-v="1"],body[data-s="1"] [data-v="2.3"],body[data-s="2"] [data-v="4"],body[data-s="3"] [data-v="6"]{opacity:1;box-shadow:0 0 0 2px var(--st),0 0 16px var(--st)}
+#sim{background:#1769e0;border-color:#1769e0;color:#fff;margin-top:4px}
+body.light{background:#eef4fc;color:#0b1a33;color-scheme:light}body.light section{background:#fff;border-color:#c5d6ef}body.light #view{background:radial-gradient(circle at 50% 30%,#eaf4ff,#a9c4e8 80%);border-color:#c5d6ef}body.light button:not([data-v]):not(#sim){background:#e3eefc;color:#0b1a33;border-color:#c5d6ef}body.light header span,body.light details{color:#3d5578}body.light #st{filter:brightness(.7)}
+.team{flex:1 1 100%}.team h2{margin:0;font-size:18px;font-weight:800}.team ul{list-style:none;padding:0;margin:12px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px}.team li{padding:12px 14px;border:1px solid var(--line);border-left:4px solid var(--blue);border-radius:8px;font-weight:600}body.light .team li{border-color:#c5d6ef;border-left-color:#2f8cff}body.light .team span{color:#3d5578}
+header h1{font-size:clamp(32px,7vw,46px);line-height:1.15}.team{font-size:14px;color:inherit}.team summary{cursor:pointer;font-weight:800}body.light details.team{color:#0b1a33}
+</style></head><body>
+<header><div><h1>AquaPulse</h1><span>Sistem Pendeteksi Banjir Dini Berbasis ESP32 di Kali Sunter, Jakarta Timur</span></div><label class="sw" style="margin:0" title="Mode terang"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M19 5l-1.5 1.5M6.5 17.5 5 19"/></svg><input type="checkbox" id="theme" aria-label="Mode terang"></label></header>
+<main><div id="view"></div>
+<aside>
+<section id="card" aria-live="polite"><div id="st"></div><div><span id="num"></span> cm</div><div>Jarak sensor ke air: <b id="jarak"></b> cm</div><div id="msg"></div></section>
+<section><label for="lv">Atur tinggi air</label><input id="lv" type="range" min="0" max="7" step="0.1" value="1.5">
+<div class="row"><button data-v="1">Aman</button><button data-v="2.3">Siaga</button><button data-v="4">Bahaya</button><button data-v="6">Darurat</button></div>
+<div class="row"><button id="sim">Simulasikan banjir</button></div><label class="sw"><svg viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4zM15 9a4 4 0 0 1 0 6M18 6a8 8 0 0 1 0 12"/></svg>Suara buzzer<input type="checkbox" id="snd"></label>
+<div style="margin-top:10px;color:#7f9cc4;font-size:12px">Siaga mulai 1,8 cm (air mendekati rumah). Bahaya mulai 2,8 cm (air sampai di lantai rumah terendah). Darurat mulai 4,8 cm (air sampai di rumah atas).</div></section>
+<section><div class="row" style="margin:0"><button id="zi" title="Perbesar" aria-label="Perbesar"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m21 21-6-6M7 10h6M10 7v6"/></svg></button><button id="zo" title="Perkecil" aria-label="Perkecil"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m21 21-6-6M7 10h6"/></svg></button><button id="tg" title="Label" aria-label="Tampilkan label"><svg viewBox="0 0 24 24"><path d="M3 12V3h9l9 9-9 9z"/><circle cx="8" cy="8" r="1.5"/></svg></button></div></section>
+<details><summary>Catatan rakitan</summary>Controller 12V tidak bisa dipakai untuk baterai paralel 3,7V, dan setelan aki bisa membuat 18650 terbakar. Pakai mode lithium yang cocok (3S atau 4S) plus BMS. ESP32-CAM diberi daya lewat kabel USB dari port 5V controller. Sensor pakai HC-SR04P.</details>
+</aside>
+<details class="team"><summary>Tim AquaPulse, SMAN 81 Jakarta</summary><ul><li>Daffa Attaya Budiarto</li><li>Winston Sanshidqee Fazlullah</li><li>Zyahati Salihha Aquar</li><li>Fidya Ramadhani Putri</li><li>Akbar Adi Wardhana</li><li>Chayyara A'lima</li></ul></details></main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+const $=i=>document.getElementById(i),V=$('view'),R=new THREE.WebGLRenderer({antialias:true,alpha:true});
+R.setPixelRatio(Math.min(devicePixelRatio,2));R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;V.appendChild(R.domElement);
+const S=new THREE.Scene(),C=new THREE.PerspectiveCamera(32,1,.1,200);
+S.add(new THREE.HemisphereLight(0xffffff,0x554433,.75));
+const sun=new THREE.DirectionalLight(0xfff2dd,.8);sun.position.set(8,16,10);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);
+Object.assign(sun.shadow.camera,{left:-14,right:14,top:14,bottom:-14});S.add(sun);
+const M=(c,o={})=>new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:.6},o));
+const clear=(c,op)=>M(c,{transparent:true,opacity:op,roughness:.05,metalness:.3,depthWrite:false});
+function add(g,m,x,y,z,p=S){const o=new THREE.Mesh(g,m.isMaterial||Array.isArray(m)?m:M(m));o.position.set(x,y,z);o.castShadow=!(m.transparent);o.receiveShadow=true;p.add(o);return o}
+const box=(w,h,d,m,x,y,z,p)=>add(new THREE.BoxGeometry(w,h,d),m,x,y,z,p);
+const cyl=(r,h,m,x,y,z,p)=>add(new THREE.CylinderGeometry(r,r,h,28),m,x,y,z,p);
+function tex(w,h,draw){const c=document.createElement('canvas');c.width=w;c.height=h;draw(c.getContext('2d'),w,h);const t=new THREE.CanvasTexture(c);t.anisotropy=8;return t}
+const metal=M(0xc9ced2,{metalness:.7,roughness:.35});
+function wire(pts,c){const o=add(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts.map(p=>new THREE.Vector3(...p))),60,.045,8),M(c,{roughness:.4}),0,0,0)}
+// papan kayu
+box(20.1,.3,9.4,M(0xffffff,{map:tex(512,256,(g,w,h)=>{g.fillStyle='#a9793f';g.fillRect(0,0,w,h);for(let i=0;i<140;i++){g.fillStyle=i%2?'#0000001c':'#ffffff14';g.fillRect(0,Math.random()*h,w,1+Math.random()*2)}})}),-2.75,-.18,-.9);
+// tiang kayu dan sensor di atas air pemukiman
+const G=new THREE.Group();G.position.set(-5.9,1.3,1.3);S.add(G);const X=-3,pole=M(0x8a5a2b);
+box(.2,3.64,.2,pole,-8.9,1.79,-2.35);box(.2,.18,4.75,pole,-8.9,3.7,-.075);box(2.2,.18,.18,pole,-8.9,3.7,2.1);
+box(.9,.05,.4,0x14508c,X-.65,2.11,.8,G);
+[-.91,-.39].forEach(x=>{cyl(.16,.26,metal,X+x,1.955,.8,G);cyl(.12,.02,0x222222,X+x,1.815,.8,G)});
+box(.54,.06,.8,0x161616,X+.6,2.11,.8,G);box(.36,.08,.4,metal,X+.6,2.18,.65,G);
+box(.34,.1,.34,0x333333,X+.6,2.03,1,G);cyl(.1,.1,0x050505,X+.6,1.93,1,G);box(.1,.04,.1,0xfff0a0,X+.6,2.06,.55,G);
+cyl(.05,.175,metal,X-.65,2.223,.8,G);cyl(.05,.17,metal,X+.6,2.225,1.05,G);
+const beam=add(new THREE.ConeGeometry(1,1,32,1,true),clear(0xffb300,.13),-9.55,1.6,2.1);beam.castShadow=false;
+// solar charge controller
+const face=tex(520,300,g=>{g.fillStyle='#1c4f9c';g.fillRect(0,0,520,300);g.fillStyle='#fff';g.font='bold 24px sans-serif';g.fillText('SOLAR CHARGE CONTROLLER',70,38);
+g.fillStyle='#9fd34a';g.fillRect(140,62,240,100);g.fillStyle='#132';g.font='bold 46px monospace';g.fillText('12.1V',190,128);
+g.fillStyle='#ddd';[150,260,370].forEach(x=>g.fillRect(x-30,180,60,26));g.fillStyle='#fff';g.font='bold 24px sans-serif';
+['SOLAR','BATTERY','LOAD'].forEach((t,i)=>{g.fillText(t,45+i*165,250);g.fillText('+    −',55+i*165,283)})});
+box(2.6,.5,1.5,[0x222222,0x222222,M(0xffffff,{map:face}),0x222222,0x222222,0x222222].map(m=>m.isMaterial?m:M(m)),1,.22,1.6);
+const term=[];for(let i=0;i<6;i++){const x=1-1.03+i*.31+Math.floor(i/2)*.2;term.push(x);box(.26,.28,.26,0x151515,x,.14,2.46);cyl(.08,.04,metal,x,.3,2.46)}
+// 4 baterai 18650 di holder
+box(1.85,.14,1.55,0x111111,4.6,.04,1.5);
+for(let i=0;i<4;i++){const x=3.93+i*.45;cyl(.18,1.24,M([0x2e9e5b,0x2e9e5b,0x2e9e5b,0x2e9e5b][i],{roughness:.3}),x,.3,1.5).rotation.x=Math.PI/2;
+cyl(.07,.08,metal,x,.3,i%2?.84:2.16).rotation.x=Math.PI/2;box(.3,.3,.05,metal,x,.26,.76);box(.3,.3,.05,metal,x,.26,2.24)}
+// buck converter dan buzzer
+box(.34,.16,.1,metal,.5,.22,.81);
+cyl(.24,.3,0x0d0d0d,-1.1,.14,2.3);cyl(.05,.02,0x555555,-1.1,.3,2.3);
+const ring=add(new THREE.TorusGeometry(.32,.025,8,40),0xe53935,-1.1,.35,2.3);ring.rotation.x=Math.PI/2;
+// panel surya 20 W, sekitar 45×35 cm
+const P=new THREE.Group();P.position.set(1.2,4,-3.6);P.rotation.x=.6;S.add(P);
+box(9,.3,7,metal,0,0,0,P);
+const cells=tex(900,700,g=>{g.fillStyle='#dfe4e8';g.fillRect(0,0,900,700);for(let i=0;i<4;i++)for(let j=0;j<9;j++){const x=14+j*97.5,y=14+i*169;g.fillStyle='#14244a';g.fillRect(x,y,93,165);g.fillStyle='#aab4c4';[24,69].forEach(k=>g.fillRect(x+k,y,2,165));g.fillStyle='#ffffff18';for(let k=8;k<165;k+=8)g.fillRect(x,y+k,93,1)}});
+add(new THREE.PlaneGeometry(8.7,6.7),M(0xffffff,{map:cells,roughness:.15,metalness:.25}),0,.16,0,P).rotation.x=-Math.PI/2;
+box(1.4,.3,.9,0x111111,0,-.3,-1,P);
+[-3.5,3.5].forEach(x=>{box(.2,4.62,.2,metal,1.2+x,2.31,-4.8);box(.2,2.45,.2,metal,1.2+x,1.22,-1.6);box(.3,.1,4.6,metal,1.2+x,0,-3)});
+// kabel
+const [a,b,c,d,e,f]=term,red=0xc62020,blk=0x141414;
+[[a,red,.9,.1],[b,blk,1.3,.2]].forEach(([t,k,x,y])=>wire([[x,4.15,-4.6],[x,.8,-3],[-.55,y,.3],[-.55,y,3],[t,y,3],[t,.3,2.62]],k));
+[[c,red,4.2],[d,blk,5]].forEach(([t,k,x])=>wire([[t,.3,2.62],[t,.1,3.1],[x,.1,3],[x,.15,2.3]],k));
+
+const seg=(c,pts)=>pts.slice(1).forEach((p,i)=>add(new THREE.TubeGeometry(new THREE.LineCurve3(new THREE.Vector3(...pts[i]),new THREE.Vector3(...p)),1,.04,8),M(c),0,0,0));
+seg(0x222222,[[.5,.22,.74],[.5,.12,.4],[.5,.12,-.2],[-1.5,.12,-.5],[-4.8,.12,-2.6],[-8.96,.12,-2.6],[-8.96,3.84,-2.6],[-8.96,3.84,1.85],[-8.36,3.84,1.85],[-8.36,3.45,1.85]]);
+seg(0x2a8fd0,[[-8.24,3.45,1.75],[-8.24,3.92,1.75],[-8.84,3.92,1.75],[-8.84,3.92,-2.72],[-8.84,.12,-2.72],[-4.6,.12,-2.72],[-4.6,.12,2.3],[-1.34,.14,2.3]]);
+seg(0xe0b000,[[-9.2,3.47,2.1],[-8.56,3.47,2.1]]);
+// bak kayu dan miniatur desa
+const wood=M(0x8a5a2b,{roughness:.8}),soil=M(0x6b4a30),grass=M(0x4f8f3a);
+box(7.2,1.8,.2,wood,-8.9,.87,-2.1);[-12.4,-5.4].forEach(x=>box(.2,1.8,5.2,wood,x,.87,.6));
+box(7.2,.2,.2,wood,-8.9,.07,3.3);box(7.2,.14,.2,wood,-8.9,1.7,3.3);[-12.4,-8.9,-5.4].forEach(x=>box(.2,1.46,.2,wood,x,.9,3.3));
+box(6.8,1.43,.05,clear(0xdff6ff,.12),-8.9,.9,3.3);
+const land=(z,d,top)=>{box(6.8,top-.05,d,soil,-8.9,(top-.11)/2,z);box(6.8,.08,d,grass,-8.9,top-.04,z)};
+land(-1.1,1.8,1.02);land(.4,1.2,.62);
+function house(x,y,z,c){box(.75,.5,.65,0xf1e3c6,x,y+.25,z);const r=add(new THREE.ConeGeometry(.65,.4,4),M(c),x,y+.7,z);r.rotation.y=Math.PI/4;box(.18,.3,.03,0x5a3418,x,y+.15,z+.34);[-.23,.23].forEach(k=>box(.14,.14,.03,0x6fc3ff,x+k,y+.3,z+.34))}
+function tree(x,y,z){cyl(.07,.4,0x5b3a1e,x,y+.2,z);[[.35,.55,.65],[.26,.45,.95]].forEach(([r,h,u])=>add(new THREE.ConeGeometry(r,h,9),M(0x2f6b2c),x,y+u,z))}
+house(-11.3,.62,.4,0xb23a2a);house(-8.6,.62,.4,0x2f5fa8);[-9.9,-7.3,-6.2].forEach(x=>tree(x,.62,.4));
+house(-10,1.02,-1.1,0xc06a1e);house(-7.4,1.02,-1.1,0x8c2f4a);[-11.6,-8.7,-6.1].forEach(x=>tree(x,1.02,-1.2));
+const river=box(6.78,1,5.18,clear(0x2f8cff,.5),-8.9,.5,.6);
+// hujan, hanya di atas tinggi pohon
+const drops=[];for(let i=0;i<110;i++){const o=box(.015,.22,.015,clear(0xbfe0ff,.7),-12+Math.random()*6.2,2.35+Math.random()*.65,-1.8+Math.random()*4.8);o.visible=false;drops.push(o)}
+const L=[['Panel surya 20 W',1.2,6.2,-4.8],['Solar charge controller',1,.9,1.3],['4× 18650',4.6,.9,1.5],['Kabel USB',.5,.7,.2],['Buzzer',-1.1,.8,2.5],['Pemukiman',-11.4,2.6,-1.1],['Sensor HC-SR04P',-10.4,4.2,2.1],['ESP32-CAM',-7.6,4.2,2.1]].map(l=>{const s=document.createElement('span');s.className='tag';s.textContent=l[0];V.appendChild(s);return[s,new THREE.Vector3(l[1],l[2],l[3])]});
+let yaw=.25,pit=.5,dist=31,show=false,px,py,drag=false;
+function draw(){const w=V.clientWidth,h=V.clientHeight;if(w!==draw.w||h!==draw.h){draw.w=w;draw.h=h;R.setSize(w,h)}C.aspect=w/h;C.updateProjectionMatrix();const r=dist*Math.max(1,1.5/C.aspect);
+C.position.set(-2.6+r*Math.sin(yaw)*Math.cos(pit),1.6+r*Math.sin(pit),-.8+r*Math.cos(yaw)*Math.cos(pit));C.lookAt(-2.6,1.2,-.6);R.render(S,C);
+L.forEach(([s,p])=>{const q=p.clone().project(C);s.style.display=show?'':'none';s.style.left=(q.x+1)*w/2+'px';s.style.top=(1-q.y)*h/2+'px'})}
+V.onpointerdown=e=>{drag=true;px=e.clientX;py=e.clientY;V.setPointerCapture(e.pointerId)};V.onpointerup=V.onpointercancel=()=>drag=false;
+V.onpointermove=e=>{if(!drag)return;yaw-=(e.clientX-px)*.008;pit=Math.max(.05,Math.min(1.5,pit+(e.clientY-py)*.006));px=e.clientX;py=e.clientY;draw()};
+$('zi').onclick=()=>{dist=Math.max(7,dist*.8);draw()};$('zo').onclick=()=>{dist=Math.min(60,dist/.8);draw()};$('tg').onclick=()=>{show=!show;draw()};
+let timer,audio,sound=false,state=0,tick=0;
+$('lv').oninput=()=>{const v=+$('lv').value;
+state=v>=4.8?3:v>=2.8?2:v>=1.8?1:0;const col=['#2fd67b','#ffc233','#ff4d4d','#ff2bd6'][state];$('card').classList.toggle('kiamat',state==3);
+document.documentElement.style.setProperty('--st',col);ring.visible=state>0;document.body.dataset.s=state;river.material.color.set(['#2f8cff','#8f8a4a','#8a5a3a','#6a2f2a'][state]);
+$('st').textContent=['AMAN','SIAGA','BAHAYA','DARURAT'][state];$('num').textContent=v.toFixed(1);$('jarak').textContent=(16-v).toFixed(1);
+$('msg').textContent=['Air masih rendah. Buzzer diam.','Air naik. Buzzer bunyi putus-putus.','Segera evakuasi. Buzzer bunyi terus.','Rumah di dataran tinggi ikut kena. Semua warga mengungsi sekarang!'][state];draw()};
+const stop=()=>{clearInterval(timer);timer=0;$('sim').textContent='Simulasikan banjir'};
+$('lv').addEventListener('input',stop);
+document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{stop();$('lv').value=b.dataset.v;$('lv').oninput()});
+$('sim').onclick=()=>{if(timer)return stop();$('lv').value=0;$('sim').textContent='Hentikan';timer=setInterval(()=>{$('lv').value=+$('lv').value+.1;$('lv').oninput();if(+$('lv').value>=7)stop()},100)};
+$('snd').onchange=()=>{sound=$('snd').checked;audio=audio||new (window.AudioContext||window.webkitAudioContext)();audio.resume()};
+$('theme').onchange=()=>document.body.classList.toggle('light',$('theme').checked);
+setInterval(()=>{tick++;if(!sound||!state||(state==1&&tick%3))return;const o=audio.createOscillator(),g=audio.createGain();o.type='square';o.frequency.value=state==3&&tick%2?1500:2300;g.gain.value=.05;o.connect(g);g.connect(audio.destination);o.start();o.stop(audio.currentTime+(state>=2?.27:.15))},300);
+let level=1.5,spin=false,last=0;
+
+function loop(t){const dt=Math.min(.05,(t-last)/1000||0);last=t;level+=(+$('lv').value-level)*Math.min(1,dt*5);
+const h=Math.max(level/5,.02);river.scale.y=h+.07;river.position.y=(h+.07)/2-.03;const len=3.14-h;beam.scale.set(len*.27,len,len*.27);beam.position.y=h+.04+len/2;
+ring.scale.setScalar(1+.12*Math.sin(t/110));
+drops.forEach(o=>{o.visible=!!timer;o.position.y-=dt*4;if(o.position.y<2.35)o.position.y+=.65});draw();requestAnimationFrame(loop)}
+requestAnimationFrame(loop);
+addEventListener('resize',draw);$('lv').oninput();
+</script></body></html>
